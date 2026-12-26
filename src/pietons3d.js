@@ -4,12 +4,14 @@
 // Les passants percutés (world.ragdolls) sont dessinés ici aussi, en vol puis couchés.
 import { Program } from './glx.js';
 import { MONDE } from './monde.js';
+import { DEVICE_QUALITY } from './device-quality.js';
 import { visible } from './visibility.js';
 import { HEAD, COMMON } from './sh_common.js';
 
 const NOMS = ['lin', 'robe', 'coureur', 'blouse', 'chemise', 'sport', 'casquette', 'veste'];
 export const PORTEE = 78;          // au-delà, les silhouettes plates prennent le relais
-const MAXI = 96;                   // passants en volume par personnage, au plus
+const MAXI = 96;                   // passants en volume par personnage
+const MAXI_MOBILE = DEVICE_QUALITY.max3DPeople;, au plus
 
 // >>> MANNEQUIN
 // Un passant percuté est un pantin : world.js fait vivre quatorze billes (ses articulations), on en tire ici la pose de seize os,
