@@ -5,30 +5,30 @@
 // Le monde côtier d'origine n'a aucune surcharge : il passe par le code d'origine, octet pour octet.
 
 export const TOUS_MONDES = [
-  { id: 'cote', nom: 'LOW SUN COAST', sous: 'golden hour boulevard' },
-  { id: 'neon', nom: 'NEON BAY', sous: 'night avenue under the skyway' },
+  { id: 'cote', nom: 'PADMA RIVER GHAT', sous: 'riverfront roads, ferry crossings and sunset' },
+  { id: 'neon', nom: 'DHAKA CITY', sous: 'flyovers, busy markets and city lights' },
   { id: 'alpes', nom: 'HIGHPASS', sous: 'switchbacks above the glacier lake' },
   { id: 'canyon', nom: 'RED MESA', sous: 'canyon highway and its bridges' },
   { id: 'brume', nom: 'MISTWOOD', sous: 'rain and fog through the firs at dawn' },
   { id: 'neige', nom: 'LANTERN HOLLOW', sous: 'a snowbound village after dark' },
   { id: 'lagon', nom: 'CORAL CAUSEWAY', sous: 'across the lagoon at high noon' },
-  { id: 'port', nom: 'IRON DOCKS', sous: 'cranes and containers at dusk' },
+  { id: 'port', nom: 'CHATTOGRAM PORT', sous: 'Karnaphuli docks, cranes and container yards' },
   { id: 'automne', nom: 'AMBER VALE', sous: 'vineyards and stone bridges in autumn' },
   { id: 'sel', nom: 'STORM FLATS', sous: 'a salt desert under the lightning' },
   // >>> COMPLET cinq mondes de plus
-  { id: 'terrasses', nom: 'TERRACE RISE', sous: 'flooded paddies in the sunrise mist' },
+  { id: 'terrasses', nom: 'GREEN DELTA VILLAGE', sous: 'rice fields, canals and village roads' },
   { id: 'braise', nom: 'EMBER COAST', sous: 'black sand and lava fields at dusk' },
   { id: 'centre', nom: 'GLASS DISTRICT', sous: 'downtown towers after the rain' },
   { id: 'aurore', nom: 'AURORA REACH', sous: 'a frozen fjord under the northern lights' },
   // <<< COMPLET
 ];
 // >>> CINQ-MONDES Lovis (9 déc.) : quatre mondes en jeu, les plus aboutis ; les autres restent dans le code mais ne sont plus proposés
-const GARDES = ['cote', 'neon', 'port', 'canyon'];
+const GARDES = ['neon', 'terrasses', 'cote', 'port'];
 export const MONDES = TOUS_MONDES.filter(m => GARDES.includes(m.id));
 // <<< CINQ-MONDES
 
 const q = (typeof location !== 'undefined') ? new URLSearchParams(location.search) : new URLSearchParams('');
-let id = (q.get('monde') || 'cote').toLowerCase();
+let id = (q.get('monde') || 'neon').toLowerCase();
 if (!MONDES.some(m => m.id === id)) id = 'cote';
 
 // Réglages par monde. JCT : écart des carrefours à feux. sun : azimut et hauteur (degrés). palmA / palmB : les deux rangées d'arbres
