@@ -5,6 +5,7 @@
 import {Program} from './glx.js';
 import {HEAD} from './sh_common.js';
 import {MONDE} from './monde.js';
+import { DEVICE_QUALITY } from './device-quality.js';
 
 const draw=HEAD+`
 layout(location=0) in vec3 pos;
@@ -29,7 +30,7 @@ export class Sunlight{
   constructor(gl,touch){
     this.gl=gl;
     this.pass=new Program(gl,draw,blank,'empreintes');
-    this.size=touch?384:1536;
+    this.size=touch?DEVICE_QUALITY.shadowMap:1536;
     this.span=touch?128:176;
     this.field=new Float32Array(4);
     this.slope=new Float32Array(2);
