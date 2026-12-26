@@ -204,8 +204,9 @@ export function engin(type, base = {}) {
   return o;
 }
 
-// ?engins=1 : quelques engins mêlés à la circulation normale (essai). Sans le paramètre, rien ne change.
-export const ENGINS_ON = new URLSearchParams(location.search).get('engins') === '1';
+// Bangladesh traffic: mix buses, pickups, vans, trucks and service vehicles by default.
+// Add ?engins=0 to disable the heavy-vehicle traffic mix for low-end devices.
+export const ENGINS_ON = new URLSearchParams(location.search).get('engins') !== '0';
 let rmix = 987654321;
 const rnd = () => { rmix = (rmix * 1664525 + 1013904223) >>> 0; return rmix / 4294967296; };
 // Appelé sur chaque véhicule qui vient de naître : le change parfois en engin (sur sa propre suite de hasard : la circulation ne bouge pas sinon).
