@@ -95,13 +95,13 @@ float rfbm(vec2 p){ float a = 0.5, t = 0.0; for (int i = 0; i < 4; i++) { t += a
 // 3 double ligne continue renforcée + bandes rugueuses (route de digue), 4 dents de requin à l'entrée de l'anneau.
 // soleil : [azimut, hauteur] en degrés, à la place de celui du monde. depart : celui du niveau (niveaux.js), pour placer la fenêtre.
 export const NIV_ROUTES = {
-  1: { depart: 430, monde: 'cote', j: 2, tracer: 0, courbes: [], marque: 1 },                                          // RUSH HOUR : la grande courbe de la côte
+  1: { depart: 430, monde: 'neon', j: 2, tracer: 0, courbes: [], marque: 1 },                                          // DHAKA RUSH HOUR : la grande courbe de la côte
   2: { depart: 430, monde: 'port', j: 2, mi: 1, tracer: 1, courbes: [[330, 80, -0.0046], [170, 80, 0.0046]], marque: 0 },      // GATE QUEUE : chicane entre les conteneurs
-  3: { depart: 470, monde: 'canyon', j: 2, mi: 1, tracer: 1, courbes: [[400, 70, 0.0045], [255, 70, -0.0045]], marque: 0 },     // BRIDGE JAM : S, puis 200 m droits sur le pont
-  4: { depart: 400, monde: 'cote', j: 3, tracer: 1, courbes: [[350, 70, 0.0042], [210, 70, -0.0042], [-150, 70, 0.0025]], marque: 2, soleil: [205, 34] },   // WORK ZONE : longue ligne droite vers le chantier, plein jour
+  3: { depart: 470, monde: 'cote', j: 2, mi: 1, tracer: 1, courbes: [[400, 70, 0.0045], [255, 70, -0.0045]], marque: 0 },     // PADMA BRIDGE JAM : S, puis 200 m droits sur le pont
+  4: { depart: 400, monde: 'neon', j: 3, tracer: 1, courbes: [[350, 70, 0.0042], [210, 70, -0.0042], [-150, 70, 0.0025]], marque: 2, soleil: [205, 34] },   // DHAKA ROADWORK : longue ligne droite vers le chantier, plein jour
   5: { depart: 420, monde: 'port', j: 3, tracer: 1, courbes: [[320, 110, 0.0030], [150, 70, -0.0047]], marque: 4 },           // DOCKSIDE RING : courbe qui ouvre l'anneau
   6: { depart: 400, monde: 'neon', j: 2, tracer: 1, courbes: [[300, 95, -0.0034], [150, 60, 0.0054]], marque: 1 },              // NIGHT LINE : grande courbe sous la voie rapide
-  7: { depart: 520, monde: 'canyon', j: 3, tracer: 1, courbes: [[300, 40, 0.0055], [190, 70, -0.0055], [95, 30, 0.0055], [-115, 55, 0.0048]], marque: 0, soleil: [115, 38] },   // SWITCHBACK T : lacets, puis la route casse après le T
+  7: { depart: 520, monde: 'terrasses', j: 3, tracer: 1, courbes: [[300, 40, 0.0055], [190, 70, -0.0055], [95, 30, 0.0055], [-115, 55, 0.0048]], marque: 0, soleil: [115, 38] },   // VILLAGE CROSSROADS : lacets, puis la route casse après le T
   8: { depart: 540, monde: 'neon', j: 5, tracer: 1, courbes: [], marque: 3, soleil: [292, 5] },                        // NIGHT CONVOY : avenue toute droite, soleil couchant
 };
 // circulation d'ambiance des niveaux : vitesses multipliées, part de chauffards (bien plus vite) et de conducteurs qui louvoient
