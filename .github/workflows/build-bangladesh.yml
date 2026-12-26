@@ -38,8 +38,6 @@ jobs:
         run: npm install --global esbuild@0.28.2
 
       - name: Rebuild browser game engine
-        env:
-          ESBUILD_BINARY_PATH: /usr/local/bin/esbuild
         run: python3 atelier/horizon/assembler.py
 
       - name: Commit rebuilt engine
