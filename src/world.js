@@ -102,7 +102,8 @@ export class Road {
 
 const RP = [[7.6, 0], [7.6, 0.16], [7.97, 0.16], [19.2, 0.16], [19.25, -0.20], [34, -0.42], [73, -1.25], [150, -1.95]];
 const LP = [[-7.6, 0], [-7.6, 1], [-7.97, 1], [-12.6, 1], [-70, 1], [-1300, 1]];   // y = 1 → hauteur de bordure
-const MAXBOX = 9000, MAXPALM = MX && MX.maxArbres ? MX.maxArbres : 420, MAXPPL = 1400, MAXCARD = 2000;      // MONDES : plus d'arbres en montagne
+const MOBILE_PROFILE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches && new URLSearchParams(location.search).get('q') !== 'high';
+const MAXBOX = MOBILE_PROFILE ? 5600 : 9000, MAXPALM = Math.min(MX && MX.maxArbres ? MX.maxArbres : 420, MOBILE_PROFILE ? 240 : 420), MAXPPL = MOBILE_PROFILE ? 520 : 1400, MAXCARD = MOBILE_PROFILE ? 900 : 2000;      // MONDES : plus d'arbres en montagne
 
 function beachY(d) {
   for (let i = 4; i < RP.length - 1; i++) {
@@ -316,7 +317,7 @@ export class World {
     // <<< CASSE
     this.origin = { x: 0, z: 0 };
     this.sun = [Math.sin(CFG.sunAz) * Math.cos(CFG.sunEl), Math.sin(CFG.sunEl), Math.cos(CFG.sunAz) * Math.cos(CFG.sunEl)];
-    this.ROWS = 420; this.STEP = 4;
+    this.ROWS = MOBILE_PROFILE ? 300 : 420; this.STEP = MOBILE_PROFILE ? 5.2 : 4;
     this.roadV = new Float32Array(this.ROWS * 2 * 6);
     this.rightV = new Float32Array(this.ROWS * this.rightK * 6);      // MONDES : profils du monde choisi
     this.leftV = new Float32Array(this.ROWS * this.leftK * 6);
