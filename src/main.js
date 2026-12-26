@@ -1,4 +1,5 @@
 import { Wake } from './wake.js';
+import { createBanglaSigns } from './bangla-signs.js';
 // Low Sun : boucle de jeu, rendu, commandes.
 import { Stunts, dashboard } from './pilotage.js';
 import { Program, beginPrograms, finishPrograms, makeTexture, makeTarget, freeTarget, perspective, viewFromBasis, mul4, v3 } from './glx.js';
@@ -58,6 +59,7 @@ window.__qual = QUAL;
 const autoDrive = !Q.has('bot') && !Q.has('crashbot') && (!Q.has('mode') || (Q.get('mode') === 'crash' && Q.get('demo') === '1'))
   && (Q.get('demo') === '1' || (!CAP && !Q.has('demo') && !Q.has('orbit')));
 const canvas = document.getElementById('c');
+const drawBanglaSigns = createBanglaSigns(canvas);
 const hint = document.getElementById('hint');
 const errBox = document.getElementById('err');
 const fail = (msg) => { errBox.textContent = msg; errBox.style.display = 'block'; console.error(msg); };
@@ -376,7 +378,7 @@ const stunt = new Stunts(score);
 const showDash = dashboard(Q.get('hud') !== '0', isTouch);
 // Même finesse de départ sur téléphone et sur ordinateur. La résolution
 // reste ajustable si plusieurs images consécutives sont trop coûteuses.
-let scaleIdx = 1;
+let scaleIdx = isTouch ? 2 : 1;
 const T = { scene: null, ldr: null, down: [] };
 // Les quatre niveaux sont lus directement par la composition, sans pyramide montante.
 const NB = 4;
@@ -435,7 +437,7 @@ function resize() {
   }
   landscape = horizontal;
   let w = Math.round(cssWidth * dpr), h = Math.round(cssHeight * dpr);
-  const m = Math.max(w, h), cap = (isTouch && !CAP && !fixedScale) ? 1512 : 1920;
+  const m = Math.max(w, h), cap = (isTouch && !CAP && !fixedScale) ? 1280 : 1920;
   if (m > cap) { w = Math.round(w * cap / m); h = Math.round(h * cap / m); }
   if (TAKE) { w = 1920; h = 1080; }
   w = Math.max(2, w); h = Math.max(2, h);
@@ -1036,7 +1038,7 @@ function drawWorld(principal, face) {
 }
 
 // Cube d'environnement : la scène vue depuis la voiture, pour de vraies réflexions sur la carrosserie.
-const ENV = { on: Q.get('env') !== '0', size: num('envsize', isTouch ? 128 : TAKE ? 512 : 256), palms: !isTouch, tex: null, fbs: [], tick: 0, pos: [0, 1, 0],
+const ENV = { on: isTouch ? Q.get('env') === '1' : Q.get('env') !== '0', size: num('envsize', isTouch ? 96 : TAKE ? 512 : 256), palms: !isTouch, tex: null, fbs: [], tick: 0, pos: [0, 1, 0],
   faces: [
     { f: [1, 0, 0], r: [0, 0, -1], u: [0, -1, 0] }, { f: [-1, 0, 0], r: [0, 0, 1], u: [0, -1, 0] },
     { f: [0, 1, 0], r: [1, 0, 0], u: [0, 0, 1] }, { f: [0, -1, 0], r: [1, 0, 0], u: [0, 0, -1] },
@@ -1505,6 +1507,7 @@ function tick(elapsed, uiDt = elapsed) {
   }
   showDash(uiDt, crash, stunt, niveau);
   render();
+  drawBanglaSigns(world, cam, MONDE.id, canvas.width, canvas.height);
 }
 function simulate(dt) {
   // >>> CRASH ralenti : le temps du jeu ralentit, pas l'horloge
