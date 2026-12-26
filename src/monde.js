@@ -13,6 +13,7 @@ export const TOUS_MONDES = [
   { id: 'neige', nom: 'LANTERN HOLLOW', sous: 'a snowbound village after dark' },
   { id: 'lagon', nom: 'CORAL CAUSEWAY', sous: 'across the lagoon at high noon' },
   { id: 'port', nom: 'CHATTOGRAM PORT', sous: 'Karnaphuli docks, cranes and container yards' },
+  { id: 'year2040', nom: 'YEAR 2040', sous: 'future Dhaka skyline, neon expressways and next-gen traffic' },
   { id: 'automne', nom: 'AMBER VALE', sous: 'vineyards and stone bridges in autumn' },
   { id: 'sel', nom: 'STORM FLATS', sous: 'a salt desert under the lightning' },
   // >>> COMPLET cinq mondes de plus
@@ -23,7 +24,7 @@ export const TOUS_MONDES = [
   // <<< COMPLET
 ];
 // >>> CINQ-MONDES Lovis (9 déc.) : quatre mondes en jeu, les plus aboutis ; les autres restent dans le code mais ne sont plus proposés
-const GARDES = ['neon', 'terrasses', 'cote', 'port'];
+const GARDES = ['neon', 'terrasses', 'cote', 'port', 'year2040'];
 export const MONDES = GARDES.map(id => TOUS_MONDES.find(m => m.id === id)).filter(Boolean);
 // <<< CINQ-MONDES
 
@@ -42,6 +43,7 @@ const R = {
   neige: { JCT: 480, sun: [60, 35], palmA: { d: 14.5, sp: 19, jt: 4, h0: 7, hv: 5 }, palmB: { d: 24.0, sp: 13, jt: 5, h0: 9, hv: 6 }, oceanY: -30, expo: 1.6, arbres: 'sapin', arbre: 'Fir tree', nuit: true },
   lagon: { JCT: 960, sun: [150, 66], palmA: { d: 9.35, sp: 22, jt: 6, h0: 9, hv: 5 }, palmB: { d: 40.0, sp: 17, jt: 8, h0: 10, hv: 6 }, oceanY: -0.9, expo: 0.92, arbres: 'palmier', arbre: 'Palm tree' },
   port: { JCT: 960, sun: [255, 2.5], palmA: { d: 9.6, sp: 30, jt: 4, h0: 8, hv: 3 }, palmB: { d: 30.0, sp: 40, jt: 6, h0: 9, hv: 3 }, oceanY: -2.2, expo: 1.25, arbres: 'palmier', arbre: 'Palm tree' },
+  year2040: { JCT: 480, sun: [215, 12], palmA: { d: 9.6, sp: 17, jt: 3, h0: 8, hv: 3 }, palmB: { d: 31.2, sp: 23, jt: 5, h0: 10.5, hv: 4.5 }, oceanY: -1.9, expo: 1.32, arbres: 'palmier', arbre: 'Palm tree', nuit: true },
   automne: { JCT: 960, sun: [250, 19], palmA: { d: 11.2, sp: 16, jt: 5, h0: 13, hv: 6 }, palmB: { d: 26.0, sp: 26, jt: 9, h0: 12, hv: 6 }, oceanY: -4.6, expo: 1, arbres: 'sapin', arbre: 'Larch tree' },
   sel: { JCT: 960, sun: [120, 14], palmA: { d: 9.6, sp: 40, jt: 4, h0: 8, hv: 3 }, palmB: { d: 30.0, sp: 40, jt: 6, h0: 9, hv: 3 }, oceanY: -0.27, expo: 1.1, arbres: 'palmier', arbre: 'Palm tree', oiseaux: 0 },
   // >>> COMPLET
