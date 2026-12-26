@@ -8,8 +8,9 @@ A Bangladesh-focused adaptation inspired by **Low Sun**, originally created by *
 - **Green Delta Village:** rice fields, waterways, rural roads, stilt houses and village scenery.
 - **Padma River Ghat:** riverfront driving and waterfront scenery.
 - **Chattogram Port:** an industrial harbour environment with cranes, cargo and container-yard scenery.
+- **YEAR 2040:** a futuristic Dhaka-inspired night-city route with neon-lit streets, elevated expressway scenery and smart-city signboards. It currently reuses the existing city environment generator with a dedicated future-era lighting and sign treatment; bespoke futuristic 3D buildings and vehicles remain future work.
 
-The game starts in Dhaka City. Use the in-game region selector to switch between the four Bangladesh-themed regions. These regions adapt the original Low Sun world systems and assets; bespoke Bangladesh architecture, local signage and additional environment details are still being developed.
+The game starts in Dhaka City. Use the in-game region selector to switch between the Bangladesh regions and the YEAR 2040 future-city map. These regions adapt the original Low Sun world systems and assets; bespoke Bangladesh architecture, local signage and additional environment details are still being developed.
 
 ## Driving and traffic
 
