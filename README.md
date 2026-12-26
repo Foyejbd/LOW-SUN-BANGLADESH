@@ -1,64 +1,36 @@
-# Low Sun
+# LOW SUN BANGLADESH
 
-Drive a sea-green coupé through four worlds, from the coast at golden hour to the wet streets of Neon Bay. Weave through traffic in free drive or line up a chain reaction in one of eight crash junctions.
+A Bangladesh-focused driving game inspired by **Low Sun**, originally created by **[@brandongalang](https://github.com/brandongalang)**.
 
-**[Play Low Sun](https://low-sun-five.vercel.app/?demo=0)** · [Night drive](https://low-sun-five.vercel.app/?demo=0&monde=neon) · [Junction map](https://low-sun-five.vercel.app/?mode=carrefour)
+This project adapts the inspiration into a Bangladesh setting, with plans for Dhaka streets, village roads, highways, riverbanks and port areas, plus local vehicles and open-world driving activities. It is an independent adaptation and is not an official project of the original creator.
 
-[![Low Sun gameplay trailer narrated by Murphy](media/low-sun-cover.jpg)](https://low-sun-five.vercel.app/trailer.html)
+## Original inspiration
 
-[Watch the gameplay trailer](https://low-sun-five.vercel.app/trailer.html) · [MP4 at 1080p60](media/low-sun-trailer.mp4) · [English captions](media/murphy.en.vtt)
+- **Original project:** [Low Sun](https://github.com/lovisdotio/low-sun)
+- **Original creator credit:** [@brandongalang](https://github.com/brandongalang)
+- The original project's licence and required notices must be retained when redistributing or modifying its source and assets. See the included [LICENSE](LICENSE).
 
-Murphy narrates this 31.5-second trip through all four worlds, with *Twelve Inch Sunrise* and *Getaway Groove* on the radio. [Open the main menu](https://low-sun-five.vercel.app/) to pick a mode.
+## Project direction
 
-## Where to drive
-
-- **Low Sun Coast** has cafés, piers and a seafront boulevard in the evening sun.
-- **Neon Bay** takes you under the skyway, past lit shopfronts reflected on wet asphalt.
-- **Iron Docks** winds through the harbour, between container stacks, cranes and wire fences.
-- **Red Mesa** crosses desert canyons on bridges lined with breakable guardrails.
-
-The eight junctions are Rush Hour, Gate Queue, Bridge Jam, Work Zone, Dockside Ring, Night Line, Switchback T and Night Convoy. Earn bronze to open the next junction. Records and medals stay in your browser.
-
-## Controls
-
-| | |
-|---|---|
-| Steer | Arrows, WASD or ZQSD · left stick |
-| Accelerate | Up · RT |
-| Brake / drift | Space or Down · LT |
-| Roll in mid-air | Left / Right |
-| Crash junctions | J |
-| Worlds | Tab |
-| Watch the demo from the title screen | V |
-| Profile / leaderboard | P / L |
-| Next radio track / mute | R / M |
-| Phone | tilt or swipe to steer, one finger to accelerate, two to brake |
-
-From the title screen, use the arrow keys and Enter, a gamepad or the buttons on screen. In demo mode, touch a control to take over. For a direct start, use `?demo=0` for free drive, `?mode=carrefour` for the map, `?demo=1&monde=neon` for the night demo or `?mode=normal` for assisted driving.
+- **Worlds:** Dhaka, Bangladeshi villages, highways, riversides and industrial port areas.
+- **Vehicles:** Cars, SUVs, sports cars, CNGs, rickshaws, motorcycles, buses, trucks, pickups and launches/ferries.
+- **Gameplay:** Free roam, realistic driving, arcade drifting and crashes, and mission-based activities.
+- **Platforms:** Mobile and desktop browsers, with performance options for a range of devices.
 
 ## Run locally
 
-Serve the repository root over HTTP.
+Serve the repository root over HTTP:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open http://127.0.0.1:8000/ in a WebGL 2 browser. The game includes a ready-to-use engine bundle. The hosted version uses Focal, a commercial typeface. To use a licensed copy, put `Focal-Upright-VF_wght.ttf` next to `index.html`. Otherwise the browser uses a system font.
+Then open http://127.0.0.1:8000/ in a browser that supports WebGL 2.
 
-## Work on the game
+## Development status
 
-- Open `http://127.0.0.1:8000/?demo=0&source=1` to use the ES modules in `src/` directly.
-- After editing the engine or the mesh packs in `decor/`, run `python3 atelier/horizon/assembler.py` from the repository root. Use esbuild 0.28.2 on your PATH or point `ESBUILD_BINARY_PATH` at it. Commit the refreshed `pilotage.js` and `index.html` together.
-- With Node 26, run `node tests/check.mjs` for the offline checks. Add `--glsl` to compile shaders with `glslc`.
-- See [the French technical notes](NOTES-fr.md) and [the capture tools](capture/README.md) for more detail.
+This repository contains the imported Low Sun source as the starting point. The Bangladesh environments, vehicle roster and mission systems are planned adaptation work and should not be considered complete until implemented and tested.
 
-## Rendering and simulation
+## Credits and licence
 
-The simulation runs at 120 Hz. WebGL 2 draws the street with instanced geometry and loads the detailed props for the active world. The player car is a mesh. Nearby traffic uses signed distance fields. Both share the same shader functions for creases, roof collapse and bent panels. Detached panels keep the shape they had at impact. Roadside barriers break into sections.
-
-The title art and interface graphics were made with Nano Banana 3. The audio includes engine and impact samples, radio tracks and Murphy’s voice.
-
-## Licence
-
-MIT
+LOW SUN BANGLADESH is inspired by Low Sun by [@brandongalang](https://github.com/brandongalang). Original source and asset notices are retained in accordance with the original project's licence.
