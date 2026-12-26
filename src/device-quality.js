@@ -4,7 +4,7 @@ const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
 const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 const ram = typeof navigator !== 'undefined' ? Number(navigator.deviceMemory || 0) : 0;
 const cores = typeof navigator !== 'undefined' ? Number(navigator.hardwareConcurrency || 0) : 0;
-const knownEntryGpu = /Adreno\s*6[0-1]0|Mali-G5[12]|PowerVR\\s*GE/i.test(ua);
+const knownEntryGpu = /Adreno\s*6[0-1]0|Mali-G5[12]|PowerVR\s*GE/i.test(ua);
 const weakPhone = /2201117TG|Redmi Note 11|SM-A0[1-5]/i.test(ua);
 const low = touch && (weakPhone || knownEntryGpu || (ram > 0 && ram <= 4) || (cores > 0 && cores <= 4));
 const high = touch && !low && ram >= 8 && cores >= 8;
