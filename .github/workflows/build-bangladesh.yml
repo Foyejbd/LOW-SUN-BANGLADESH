@@ -1,5 +1,9 @@
 name: Build LOW SUN BANGLADESH
 
+concurrency:
+  group: low-sun-bangladesh-build-main
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -37,18 +41,31 @@ jobs:
       - name: Install pinned esbuild
         run: npm install --global esbuild@0.28.2
 
-      - name: Rebuild browser game engine
-        run: python3 atelier/horizon/assembler.py
-
-      - name: Commit rebuilt engine
+      - name: Rebuild and publish engine safely
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pilotage.js index.html
-          if git diff --cached --quiet; then
-            echo "No generated engine changes."
-            exit 0
-          fi
-          git commit -m "Build Bangladesh game engine"
-          git pull --rebase origin main
-          git push
+
+          # Always build from the newest main. Never rebase generated files,
+          # because parallel builds can otherwise conflict in index.html.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 atelier/horizon/assembler.py
+            git add pilotage.js index.html
+
+            if git diff --cached --quiet; then
+              echo "Generated engine is already up to date."
+              exit 0
+            fi
+
+            git commit -m "Build Bangladesh game engine"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+
+            echo "Main moved during push; retrying from latest main (attempt $attempt)."
+          done
+
+          echo "Could not publish generated engine after 3 attempts."
+          exit 1
