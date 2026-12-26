@@ -262,7 +262,7 @@ if (!showTitle && !film && !query.has('cap') && query.get('hud') !== '0') {
 const box = document.getElementById('err');
 async function launch() {
   box.dataset.stage = 'Loading';
-  if (showTitle) return import('./title.mjs?v=4');
+  if (showTitle) return import('./title.mjs?v=5');
   if (film) return import('./capture/reel.js');
   if (query.has('cap') || query.has('source')) return import('./src/main.js');
   const entry = './pilotage.js?v=a78ce5f6799247';
