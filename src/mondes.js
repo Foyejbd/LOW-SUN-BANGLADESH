@@ -1806,6 +1806,7 @@ const AR = {
 // <<< COMPLET
 // >>> ENV-A lumière des mondes enrichis : Iron Docks, soleil couchant bas devant à gauche, derrière les portiques et la ville ;
 if (MONDE.id === 'port') Object.assign(MONDE, { sun: [-50, 2.2], bloom: 1.35 });
+if (MONDE.id === 'year2040') Object.assign(MONDE, { sun: [215, 12], bloom: 1.55, expo: 1.32 });
 // <<< ENV-A
 
 // >>> COMPLET habillage commun du bord de route (mondes hors ville) : portique de direction avant chaque carrefour, limitations de vitesse,
@@ -2278,6 +2279,6 @@ CA.genPlus = mobilierCarrefours({
 function w_objet(K, type, s, d) { K.w.objet(type, s, d); }
 // <<< DEMAIN-CARREFOURS
 
-const TOUS = { neon: NB, alpes: AL, canyon: CA, brume: BR, neige: NG, lagon: LG, port: PO, automne: AU, sel: SE, terrasses: TR, braise: EM, centre: GD, aurore: AR };      // COMPLET
+const TOUS = { neon: NB, alpes: AL, canyon: CA, brume: BR, neige: NG, lagon: LG, port: PO, automne: AU, sel: SE, terrasses: TR, braise: EM, centre: GD, aurore: AR, year2040: NB };      // COMPLET
 export const MX = TOUS[MONDE.id] || null;
 // <<< MONDES
