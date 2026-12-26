@@ -4,19 +4,37 @@ A Bangladesh-focused adaptation inspired by **Low Sun**, originally created by *
 
 ## Bangladesh regions
 
-- **Dhaka City:** dense urban streets, flyover-inspired road layout and night city atmosphere.
-- **Green Delta Village:** a countryside route inspired by Bangladesh's rice fields, waterways and rural roads.
-- **Padma River Ghat:** a riverfront driving environment with waterfront scenery.
+- **Dhaka City:** dense urban streets, flyover-inspired road layout, market-side streets and city lights.
+- **Green Delta Village:** rice fields, waterways, rural roads, stilt houses and village scenery.
+- **Padma River Ghat:** riverfront driving and waterfront scenery.
 - **Chattogram Port:** an industrial harbour environment with cranes, cargo and container-yard scenery.
 
-The four regions reuse and adapt the imported Low Sun world systems. Their names, selection flow and default start have been changed for LOW SUN BANGLADESH. More detailed Bangladesh-specific props, signage, traffic vehicles and missions remain in active development.
+The game starts in Dhaka City. Use the in-game region selector to switch between the four Bangladesh-themed regions. These regions adapt the original Low Sun world systems and assets; bespoke Bangladesh architecture, local signage and additional environment details are still being developed.
 
-## Game direction
+## Driving and traffic
 
-- **Driving:** free roam, arcade driving, drifting and crash challenges.
-- **Platforms:** mobile and desktop browsers with WebGL 2.
-- **Controls:** keyboard, touch and gamepad support from the original engine.
-- **Vehicles planned:** cars, SUVs, sports cars, CNG auto-rickshaws, pedal rickshaws, motorcycles, buses, trucks, pickups and launches/ferries.
+- Free-roam driving, drifting and arcade crash challenges.
+- Bus, pickup, van, truck, tanker and service-vehicle traffic is mixed into normal traffic by default.
+- Add `?engins=0` to disable the heavy-vehicle traffic mix on low-end devices.
+- Keyboard, touch and gamepad support from the original engine.
+- Mobile and desktop browsers with WebGL 2.
+
+## Bangladesh crash challenges
+
+The eight existing crash challenges have been renamed and mapped to Bangladesh regions:
+
+1. Dhaka Rush Hour
+2. Chattogram Gate Queue
+3. Padma Bridge Jam
+4. Dhaka Roadwork
+5. Chattogram Dock Ring
+6. Dhaka Night Line
+7. Village Crossroads
+8. Dhaka Highway Convoy
+
+## Planned local vehicle pack
+
+CNG auto-rickshaws, pedal rickshaws, motorcycles, local bus variants, SUVs and sports cars, pickups, launches and ferries are part of the planned Bangladesh vehicle expansion. These bespoke models and their vehicle-specific physics are not all implemented yet.
 
 ## Run locally
 
