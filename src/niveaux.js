@@ -39,7 +39,7 @@ const TAXI = 7;                  // teinte ambre de CAR_PAINTS
 // Nouveaux « quoi » : 'lent' (roule dans notre sens pendant l'élan, à doubler ou à éviter), 'anneau' (tourne sur le rond-point),
 // 'flux' (un courant continu qui suit un chemin : virage depuis une rue transversale), 'pose' (posé de travers, orientation libre).
 const N = [
-  { id: 'heure', forme: 'croix', nom: 'RUSH HOUR', sous: 'every lane jammed, one red light', monde: 'cote', depart: 430, voie: 1.95,
+  { id: 'heure', forme: 'croix', nom: 'DHAKA RUSH HOUR', sous: 'crowded Dhaka traffic bunches up at a signal', monde: 'cote', depart: 430, voie: 1.95,
     feux: { bd: 0, tr: 2 }, obj: [100000, 250000, 450000], amb: { nous: 14, face: 13, cross: 0.84 }, engins: 0.12, gar: { dens: 0.47, hors: 60 },
     v: [
       { axe: 'nous', voie: 5.45, quoi: 'file', t: 'auto' }, { axe: 'nous', voie: 5.45, quoi: 'file', t: 'fourgon' }, { axe: 'nous', voie: 5.45, quoi: 'file', t: 'auto' },
@@ -52,7 +52,7 @@ const N = [
       { axe: 'tr-', quoi: 'rdv', t: 'auto', at: 21, v: 14 }, { axe: 'tr-', quoi: 'rdv', t: 'bus', at: 30, v: 14 }, { axe: 'tr-', quoi: 'rdv', t: 'auto', at: 42, v: 14 },
       { axe: 'nous', voie: 5.45, quoi: 'lent', t: 'auto', at: 250, v: 11 }, { axe: 'nous', voie: 5.45, quoi: 'lent', t: 'fourgon', at: 200, v: 10 },
     ] },
-  { id: 'peage', forme: 'peage', mi: 1, nom: 'GATE QUEUE', sous: 'the harbour toll gate, every booth backed up', monde: 'port', depart: 430, voie: 1.95,
+  { id: 'peage', forme: 'peage', mi: 1, nom: 'CHATTOGRAM GATE QUEUE', sous: 'cargo trucks stack up at the port entrance', monde: 'port', depart: 430, voie: 1.95,
     feux: null, obj: [60000, 180000, 300000], amb: { nous: 22, face: 14, cross: 0.6 }, engins: 0.35, gar: { dens: 0.39, hors: 90 },
     arrets: [{ dS: 0, ligne: 7, sens: 0 }], l0: 7,
     v: [
@@ -63,7 +63,7 @@ const N = [
       { axe: 'nous', voie: 5.45, quoi: 'lent', t: 'semi', at: 260, v: 12 },
       { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'semi', at: 30, v: 12, dt: 0.3 },
     ] },
-  { id: 'pont', forme: 'pont', mi: 1, nom: 'BRIDGE JAM', sous: 'a tanker jackknifed on the canyon bridge', monde: 'canyon', depart: 470, voie: 1.95,
+  { id: 'pont', forme: 'pont', mi: 1, nom: 'PADMA BRIDGE JAM', sous: 'a tanker blocks the river crossing', monde: 'canyon', depart: 470, voie: 1.95,
     feux: null, obj: [60000, 200000, 400000], amb: { nous: 0, face: 12, cross: 0.48 }, engins: 0.4, gar: null, l0: -3,
     v: [
       { axe: 'pose', t: 'citerne', s: 10, d: 3.6, yaw: 1.05 }, { axe: 'pose', t: 'pickup', s: 2.5, d: 6.2, yaw: -0.5 },
@@ -73,7 +73,7 @@ const N = [
       { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'auto', at: 34, v: 15 }, { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'semi', at: 52, v: 15 },
       { axe: 'face', voie: -5.45, quoi: 'rdv', t: 'pickup', at: 6, v: 13 }, { axe: 'face', voie: -5.45, quoi: 'rdv', t: 'auto', at: 24, v: 13 },
     ] },
-  { id: 'chantier', forme: 'chantier', nom: 'WORK ZONE', sous: 'one lane open, diggers in the other', monde: 'centre', depart: 400, voie: 1.95,
+  { id: 'chantier', forme: 'chantier', nom: 'DHAKA ROADWORK', sous: 'one lane open beside a busy construction site', monde: 'centre', depart: 400, voie: 1.95,
     feux: { bd: 0, tr: 2 }, obj: [70000, 200000, 350000], amb: { nous: 16, face: 12, cross: 0.78 }, engins: 0.25, gar: { dens: 0.44, hors: 50 },
     v: [
       { axe: 'nous', quoi: 'fixe', t: 'chargeuse', s: -60, d: 5.6 }, { axe: 'nous', quoi: 'fixe', t: 'betonniere', s: -38, d: 5.5 }, { axe: 'nous', quoi: 'fixe', t: 'pickup', s: -88, d: 5.6 },
@@ -83,7 +83,7 @@ const N = [
       { axe: 'tr-', quoi: 'rdv', t: 'pickup', at: 6, v: 12 }, { axe: 'tr-', quoi: 'rdv', t: 'chargeuse', at: 18, v: 8 }, { axe: 'tr-', quoi: 'rdv', t: 'auto', at: 30, v: 12 },
       { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'auto', at: -20, v: 15 }, { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'fourgon', at: -45, v: 15 },
     ] },
-  { id: 'rond', forme: 'rond', nom: 'DOCKSIDE RING', sous: 'a roundabout jammed with dock traffic', monde: 'port', depart: 420, voie: 1.95,
+  { id: 'rond', forme: 'rond', nom: 'CHATTOGRAM DOCK RING', sous: 'a roundabout packed with port traffic', monde: 'port', depart: 420, voie: 1.95,
     feux: { bd: 0, tr: 0 }, obj: [90000, 300000, 550000], amb: { nous: 16, face: 13, cross: 0.84 }, engins: 0.2, gar: { dens: 0.41, hors: 60 },
     anneau: { r: 6.3, v: 9.5, n: 9, types: ['auto', 'fourgon', 'auto', 'pickup', 'auto', 'auto', 'fourgon', 'auto', 'pickup'] },
     v: [
@@ -93,7 +93,7 @@ const N = [
       { axe: 'tr-', quoi: 'file', t: 'auto' }, { axe: 'tr-', quoi: 'file', t: 'bus' }, { axe: 'tr-', quoi: 'file', t: 'auto' },
       { axe: 'nous', voie: 5.45, quoi: 'lent', t: 'pickup', at: 230, v: 11 },
     ] },
-  { id: 'nuit', forme: 'virages', nom: 'NIGHT LINE', sous: 'buses and cabs turning across your lane', monde: 'neon', depart: 400, voie: 1.95,
+  { id: 'nuit', forme: 'virages', nom: 'DHAKA NIGHT LINE', sous: 'buses and taxis cross the lanes after dark', monde: 'neon', depart: 400, voie: 1.95,
     feux: { bd: 0, tr: 2 }, obj: [100000, 400000, 900000], amb: { nous: 14, face: 12, cross: 0.9 }, engins: 0.15, gar: { dens: 0.5, hors: 60 }, taxis: 0.45,
     flux: [{ de: 'tr-', vers: 'face', v: 9.5, ecart: 15, types: ['bus', 'auto', 'auto', 'fourgon', 'auto', 'bus', 'auto'], taxi: 1 }],
     v: [
@@ -103,7 +103,7 @@ const N = [
       { axe: 'nous', voie: 5.45, quoi: 'file', t: 'auto', paint: TAXI }, { axe: 'nous', voie: 5.45, quoi: 'file', t: 'bus' }, { axe: 'nous', voie: 5.45, quoi: 'file', t: 'auto', paint: TAXI },
       { axe: 'nous', voie: 5.45, quoi: 'file', t: 'auto' }
     ] },
-  { id: 'lacets', forme: 'te', nom: 'SWITCHBACK T', sous: 'trucks pull out of the village after the bends', monde: 'alpes', depart: 520, voie: 1.95,
+  { id: 'lacets', forme: 'te', nom: 'VILLAGE CROSSROADS', sous: 'buses and trucks meet on narrow rural roads', monde: 'alpes', depart: 520, voie: 1.95,
     feux: { bd: 2, tr: 0 }, obj: [60000, 110000, 200000], amb: { nous: 19, face: 16, cross: 0.72 }, engins: 0.3, gar: null, te: 1,
     flux: [{ de: 'tr+', vers: 'face', v: 8.5, ecart: 17, types: ['citerne', 'auto', 'pickup', 'bus', 'auto', 'fourgon', 'auto'] }],
     v: [
@@ -112,7 +112,7 @@ const N = [
       { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'pompiers', at: -6, v: 17 }, { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'auto', at: 16, v: 16 },
       { axe: 'nous', voie: 5.45, quoi: 'lent', t: 'auto', at: 260, v: 12 },
     ] },
-  { id: 'orage', forme: 'face', nom: 'NIGHT CONVOY', sous: 'a truck convoy at full speed, one overtaking', monde: 'neon', depart: 540, voie: 1.95,
+  { id: 'orage', forme: 'face', nom: 'DHAKA HIGHWAY CONVOY', sous: 'heavy trucks race along the city bypass', monde: 'neon', depart: 540, voie: 1.95,
     feux: { bd: 2, tr: 0 }, obj: [120000, 250000, 600000], amb: { nous: 22, face: 11, cross: 0.36 }, engins: 0.5, gar: null,
     v: [
       { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'semi', at: 0, v: 24 }, { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'auto', at: 28, v: 24 }, { axe: 'face', voie: -1.95, quoi: 'rdv', t: 'semi', at: 48, v: 24 },
@@ -129,7 +129,7 @@ for (const [n, R] of Object.entries(NIV_ROUTES)) {
   if (R.mi) L.mi = 1; else delete L.mi;
 }
 Object.assign(N[6], { sous: 'trucks pull out of the mesa town after the bends' });
-Object.assign(N[7], { nom: 'NIGHT CONVOY', sous: 'a truck convoy at full speed under the skyway, one overtaking' });
+Object.assign(N[7], { nom: 'DHAKA HIGHWAY CONVOY', sous: 'heavy trucks race along the city bypass, two overtaking' });
 // <<< ROUTES
 // >>> DEMAIN-JEU des carambolages plus gros (que des voitures : les camions d'avant bouchaient les trous, il faut des files plus serrées).
 // Réglé au pilote d'essai sans tête (5 pilotes × 3-4 graines par niveau). Avant → après, pilote « vise » typique :
