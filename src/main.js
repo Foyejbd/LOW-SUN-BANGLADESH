@@ -378,7 +378,8 @@ const stunt = new Stunts(score);
 const showDash = dashboard(Q.get('hud') !== '0', isTouch);
 // Même finesse de départ sur téléphone et sur ordinateur. La résolution
 // reste ajustable si plusieurs images consécutives sont trop coûteuses.
-let scaleIdx = isTouch ? 2 : 1;
+// Phones start at a deliberately light render scale; desktop keeps full fidelity.
+let scaleIdx = isTouch ? 4 : 1;
 const T = { scene: null, ldr: null, down: [] };
 // Les quatre niveaux sont lus directement par la composition, sans pyramide montante.
 const NB = 4;
@@ -437,7 +438,7 @@ function resize() {
   }
   landscape = horizontal;
   let w = Math.round(cssWidth * dpr), h = Math.round(cssHeight * dpr);
-  const m = Math.max(w, h), cap = (isTouch && !CAP && !fixedScale) ? 1280 : 1920;
+  const m = Math.max(w, h), cap = (isTouch && !CAP && !fixedScale) ? 960 : 1920;
   if (m > cap) { w = Math.round(w * cap / m); h = Math.round(h * cap / m); }
   if (TAKE) { w = 1920; h = 1080; }
   w = Math.max(2, w); h = Math.max(2, h);
@@ -794,7 +795,7 @@ const wreckInverse = new Float32Array(9);
 let wreckHeight = 0;
 const poseHero = { pos: [0, 0, 0], rot: new Float32Array(9) };
 const piecesTmp = [];
-const OMBRE_PROPRE = Q.get('ombre') !== '0';
+const OMBRE_PROPRE = !isTouch && Q.get('ombre') !== '0';
 function drawHeroMesh(c, pass) {
   const pr = heroMesh.prog, b = world.road.at(c.s, tA), ox = world.origin.x, oz = world.origin.z;
   setCommon(pr);
@@ -837,7 +838,7 @@ const carRot = new Float32Array(9);
 const drawList = [];
 const parked = [];
 const VITESSE = num('vitesse', 1.3);      // PHYSIQUE-EN-LIGNE ; 1,3 depuis le 10 déc. (Lovis : « juste un peu plus accéléré, 1,3 peut-être »), avant 1,5
-const NSDF = num('nsdf', Q.get('q') === 'low' || (isTouch && Q.get('q') !== 'high') ? 18 : 26), MAXCARBOX = 900;      // DEMAIN-VOITURES : 26 voitures détaillées sur ordinateur (18 avant)
+const NSDF = num('nsdf', Q.get('q') === 'low' || (isTouch && Q.get('q') !== 'high') ? 10 : 26), MAXCARBOX = isTouch ? 420 : 900;      // DEMAIN-VOITURES : 26 voitures détaillées sur ordinateur (18 avant)
 const carBoxes = new Float32Array(MAXCARBOX * 16), carBoxesAll = new Float32Array(MAXCARBOX * 16);
 let nCarBox = 0, nCarBoxAll = 0;
 const tB = {};
@@ -1565,18 +1566,18 @@ function adapt(ms) {
   perf.cool -= perf.acc * 0.001;
   perf.acc = 0; perf.n = 0;
   perf.best = Math.min(perf.best * 1.005, avg);
-  const target = perf.best < 10 ? 8.34 : perf.best < 13 ? 11.11 : 16.67;
+  const target = isTouch ? 33.33 : perf.best < 10 ? 8.34 : perf.best < 13 ? 11.11 : 16.67;
   perf.slow = avg > target * 1.17 ? perf.slow + 1 : 0;
   perf.fast = avg < target * 1.045 ? perf.fast + 1 : 0;
   // Sur téléphone, cinq secondes stables permettent de retrouver jusqu'à
   // 85 % en pleine ligne droite. Le délai après surcharge reste prioritaire.
-  const recoverDriving = PHONE_AA && scaleIdx > 1 && perf.fast >= 10;
-  if ((urgent || perf.slow >= 2 || avg > target * 1.6) && scaleIdx < SCALES.length - 1) {
+  const recoverDriving = !isTouch && PHONE_AA && scaleIdx > 1 && perf.fast >= 10;
+  if ((urgent || perf.slow >= 2 || avg > target * (isTouch ? 1.12 : 1.6)) && scaleIdx < SCALES.length - 1) {
     scaleIdx++;
     perf.settle = 160; perf.late = 0;
     perf.slow = 0; perf.cool = perf.retry; perf.retry = Math.min(60, perf.retry * 2);
     viewportDirty = true;
-  } else if (perf.fast >= 6 && perf.cool <= 0 && scaleIdx > 0 &&
+  } else if (!isTouch && perf.fast >= 6 && perf.cool <= 0 && scaleIdx > 0 &&
              (world.p.v < 30 || recoverDriving) && !crash.playerDyn && !crash.cam.on) {
     scaleIdx--;
     perf.fast = 0; perf.cool = 6;
