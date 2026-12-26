@@ -11,7 +11,7 @@ import { HEAD, COMMON } from './sh_common.js';
 const NOMS = ['lin', 'robe', 'coureur', 'blouse', 'chemise', 'sport', 'casquette', 'veste'];
 export const PORTEE = 78;          // au-delà, les silhouettes plates prennent le relais
 const MAXI = 96;                   // passants en volume par personnage
-const MAXI_MOBILE = DEVICE_QUALITY.max3DPeople;, au plus
+const MAXI_MOBILE = DEVICE_QUALITY.max3DPeople; // profile-specific mobile limit
 
 // >>> MANNEQUIN
 // Un passant percuté est un pantin : world.js fait vivre quatorze billes (ses articulations), on en tire ici la pose de seize os,
@@ -517,7 +517,7 @@ export class Pietons3d {
     const a = this._a || (this._a = {}), ox = world.origin.x, oz = world.origin.z;
     const pose = (perso, s, d, y, th, h, phase, rot, axe) => {
       const t = this.types[((perso % NOMS.length) + NOMS.length) % NOMS.length];
-      if (t.n >= (this.compact ? 28 : MAXI)) return;
+      if (t.n >= (this.compact ? Math.min(28, MAXI_MOBILE) : MAXI)) return;
       world.road.at(s, a);
       const x = a.x + Math.cos(a.th) * d - ox, z = a.z - Math.sin(a.th) * d - oz;
       if (Math.hypot(x - cam[0], z - cam[2]) > (this.compact ? 38 : PORTEE)) return;
