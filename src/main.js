@@ -1,4 +1,5 @@
 import { Wake } from './wake.js';
+import { DEVICE_QUALITY } from './device-quality.js';
 import { createBanglaSigns } from './bangla-signs.js';
 // Low Sun : boucle de jeu, rendu, commandes.
 import { Stunts, dashboard } from './pilotage.js';
@@ -372,14 +373,14 @@ function uploadWorld(quoi = 'tout') {
 }
 
 // --- cibles de rendu et résolution ---
-const SCALES = [1, 0.85, 0.72, 0.6, 0.5];
+const SCALES = [1, 0.85, 0.72, 0.6, 0.5, 0.42, 0.35, 0.29];
 const fixedScale = num('scale', 0);
 const stunt = new Stunts(score);
 const showDash = dashboard(Q.get('hud') !== '0', isTouch);
 // Même finesse de départ sur téléphone et sur ordinateur. La résolution
 // reste ajustable si plusieurs images consécutives sont trop coûteuses.
 // Phones start at a deliberately light render scale; desktop keeps full fidelity.
-let scaleIdx = isTouch ? 4 : 1;
+let scaleIdx = isTouch ? DEVICE_QUALITY.startScale : 1;
 const T = { scene: null, ldr: null, down: [] };
 // Les quatre niveaux sont lus directement par la composition, sans pyramide montante.
 const NB = 4;
@@ -838,7 +839,7 @@ const carRot = new Float32Array(9);
 const drawList = [];
 const parked = [];
 const VITESSE = num('vitesse', 1.3);      // PHYSIQUE-EN-LIGNE ; 1,3 depuis le 10 déc. (Lovis : « juste un peu plus accéléré, 1,3 peut-être »), avant 1,5
-const NSDF = num('nsdf', Q.get('q') === 'low' || (isTouch && Q.get('q') !== 'high') ? 10 : 26), MAXCARBOX = isTouch ? 420 : 900;      // DEMAIN-VOITURES : 26 voitures détaillées sur ordinateur (18 avant)
+const NSDF = num('nsdf', Q.get('q') === 'high' ? 26 : isTouch ? DEVICE_QUALITY.trafficDetail : 26), MAXCARBOX = isTouch ? DEVICE_QUALITY.maxCarBoxes : 900;      // DEMAIN-VOITURES : 26 voitures détaillées sur ordinateur (18 avant)
 const carBoxes = new Float32Array(MAXCARBOX * 16), carBoxesAll = new Float32Array(MAXCARBOX * 16);
 let nCarBox = 0, nCarBoxAll = 0;
 const tB = {};
@@ -1572,13 +1573,14 @@ function adapt(ms) {
   // Sur téléphone, cinq secondes stables permettent de retrouver jusqu'à
   // 85 % en pleine ligne droite. Le délai après surcharge reste prioritaire.
   const recoverDriving = !isTouch && PHONE_AA && scaleIdx > 1 && perf.fast >= 10;
+  const recoverMobile = isTouch && scaleIdx > DEVICE_QUALITY.minScale && perf.fast >= 14 && perf.cool <= 0;
   if ((urgent || perf.slow >= 2 || avg > target * (isTouch ? 1.12 : 1.6)) && scaleIdx < SCALES.length - 1) {
     scaleIdx++;
     perf.settle = 160; perf.late = 0;
     perf.slow = 0; perf.cool = perf.retry; perf.retry = Math.min(60, perf.retry * 2);
     viewportDirty = true;
-  } else if (!isTouch && perf.fast >= 6 && perf.cool <= 0 && scaleIdx > 0 &&
-             (world.p.v < 30 || recoverDriving) && !crash.playerDyn && !crash.cam.on) {
+  } else if ((!isTouch && perf.fast >= 6 && perf.cool <= 0 && scaleIdx > 0 &&
+             (world.p.v < 30 || recoverDriving) || recoverMobile) && !crash.playerDyn && !crash.cam.on) {
     scaleIdx--;
     perf.fast = 0; perf.cool = 6;
     viewportDirty = true;
