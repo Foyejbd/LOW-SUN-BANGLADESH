@@ -163,3 +163,11 @@ html.cover body > :not(#title-screen):not(#err):not(script) { display:none }
   #title-screen nav a { min-height:58px; }
   #title-screen .bd-footer { right:13%; bottom:var(--foot); font-size:8px; }
 }
+
+#grid-start .bd-brand {
+  position:absolute; left:var(--edge); top:var(--top); display:flex; flex-direction:column;
+  color:#fff; font-family:system-ui,sans-serif; line-height:.95; text-shadow:0 5px 28px #0008;
+}
+#grid-start .bd-brand span { font-size:clamp(32px,7vw,88px); font-weight:950; letter-spacing:-.07em; }
+#grid-start .bd-brand strong { margin-top:7px; color:#e7b54e; font-size:clamp(20px,3.6vw,48px); letter-spacing:.13em; }
+#grid-start .bd-brand small { margin-top:12px; font-size:clamp(12px,1.4vw,16px); font-weight:650; }
