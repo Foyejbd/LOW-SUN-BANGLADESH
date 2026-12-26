@@ -29,7 +29,7 @@ export class Sunlight{
   constructor(gl,touch){
     this.gl=gl;
     this.pass=new Program(gl,draw,blank,'empreintes');
-    this.size=touch?896:1536;
+    this.size=touch?384:1536;
     this.span=touch?128:176;
     this.field=new Float32Array(4);
     this.slope=new Float32Array(2);
