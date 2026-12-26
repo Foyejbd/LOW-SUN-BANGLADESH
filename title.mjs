@@ -12,7 +12,7 @@ start.innerHTML=`
     <a href="?mode=carrefour" aria-keyshortcuts="J"><b>CRASH CHALLENGES</b><small>ক্র্যাশ চ্যালেঞ্জ</small><kbd>J</kbd></a>
     <a href="?demo=1" aria-keyshortcuts="V"><b>WATCH DEMO</b><small>গেমপ্লে ডেমো</small><kbd>V</kbd></a>
   </nav>
-  <div class="bd-footer"><span>DHAKA · VILLAGE · PADMA · CHATTOGRAM</span><span>WASD / ARROWS · TOUCH · GAMEPAD</span></div>
+  <div class="bd-footer"><span>DHAKA · VILLAGE · PADMA · CHATTOGRAM · YEAR 2040</span><span>WASD / ARROWS · TOUCH · GAMEPAD</span></div>
 `;
 const items=Array.from(start.querySelectorAll('a'));
 const q=new URLSearchParams(location.search);
