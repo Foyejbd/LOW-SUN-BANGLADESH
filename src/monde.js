@@ -24,7 +24,7 @@ export const TOUS_MONDES = [
 ];
 // >>> CINQ-MONDES Lovis (9 déc.) : quatre mondes en jeu, les plus aboutis ; les autres restent dans le code mais ne sont plus proposés
 const GARDES = ['neon', 'terrasses', 'cote', 'port'];
-export const MONDES = TOUS_MONDES.filter(m => GARDES.includes(m.id));
+export const MONDES = GARDES.map(id => TOUS_MONDES.find(m => m.id === id)).filter(Boolean);
 // <<< CINQ-MONDES
 
 const q = (typeof location !== 'undefined') ? new URLSearchParams(location.search) : new URLSearchParams('');
