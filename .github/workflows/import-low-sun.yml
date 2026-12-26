@@ -1,0 +1,49 @@
+name: Import Low Sun source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Import upstream source and binary assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/lovisdotio/low-sun.git /tmp/low-sun
+          tar --exclude='.git' -C /tmp/low-sun -cf - . | tar -xf - -C .
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          if p.exists():
+              s = p.read_text(encoding="utf-8")
+              s = s.replace("<title>Low Sun</title>", "<title>LOW SUN BANGLADESH</title>")
+              s = s.replace('content="Drive a sea-green coupé through four open roads and eight crash junctions. Take the wheel, drift and steer your roll in mid-air."', 'content="Explore Bangladesh-inspired roads, drive, drift and discover an open-world driving experience."')
+              s = s.replace('content="Low Sun"', 'content="LOW SUN BANGLADESH"')
+              s = s.replace('content="Take the wheel on four open roads or set off a chain reaction in eight crash junctions. Play in your browser on desktop or mobile."', 'content="A Bangladesh-inspired driving game for mobile and desktop."')
+              s = s.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="index,follow">')
+              p.write_text(s, encoding="utf-8")
+          PY
+
+      - name: Commit imported source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "Import MIT-licensed Low Sun engine and assets"
+          git push
