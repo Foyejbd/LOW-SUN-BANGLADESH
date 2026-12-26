@@ -77,7 +77,7 @@ export function createBanglaSigns(canvas) {
     ctx.restore();
   }
 
-  return function drawBanglaSigns(world, camera, canvasWidth, canvasHeight) {
+  return function drawBanglaSigns(world, camera, mapId, canvasWidth, canvasHeight) {
     if (layer.width !== canvasWidth || layer.height !== canvasHeight) {
       layer.width = canvasWidth; layer.height = canvasHeight;
       width = canvasWidth; height = canvasHeight;
@@ -85,7 +85,7 @@ export function createBanglaSigns(canvas) {
       width = canvasWidth; height = canvasHeight;
     }
     ctx.clearRect(0,0,width,height);
-    const labels = LABELS[world.id];
+    const labels = LABELS[mapId];
     if (!labels || !world.p) return;
     const s = world.p.s;
     // Signboards sit on the shop side of the road and move with the streamed world.
