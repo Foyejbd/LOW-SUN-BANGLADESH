@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -8,15 +8,15 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
 <title>LOW SUN BANGLADESH</title>
-<meta name="description" content="Explore Bangladesh-inspired roads, drive, drift and discover an open-world driving experience.">
+<meta name="description" content="Explore Dhaka, Bangladeshi villages, Padma river roads and Chattogram port in a Bangladesh-inspired driving game.">
 <meta name="robots" content="index,follow">
 <meta property="og:title" content="LOW SUN BANGLADESH">
-<meta property="og:description" content="A Bangladesh-inspired driving game for mobile and desktop.">
+<meta property="og:description" content="Drive through Dhaka, villages, the Padma riverfront and Chattogram port. Mobile and desktop driving game.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://low-sun-five.vercel.app/media/low-sun-cover.jpg">
+<meta property="og:image" content="media/low-sun-cover.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="A turquoise coupé on the Low Sun beachfront at golden hour.">
+<meta property="og:image:alt" content="LOW SUN BANGLADESH driving game.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="Focal-Upright-VF_wght.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="car/coupe.glb" as="fetch" crossorigin>
@@ -238,9 +238,9 @@ html.ecran #score, html.ecran #hint, html.ecran #demo { visibility: hidden; }
 <button id="radiobtn" aria-label="Next radio track" title="Next radio track (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
 <!-- <<< SONS -->
 <!-- >>> MONDES -->
-<button id="mondebtn" aria-label="Select a world" title="Select a world (Tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l6.5-10 4 6 2.5-3.5L22 19z"/><circle cx="17" cy="6" r="2.2"/></svg></button>
+<button id="mondebtn" aria-label="বাংলাদেশের অঞ্চল বেছে নিন" title="Select Bangladesh region (Tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19l6.5-10 4 6 2.5-3.5L22 19z"/><circle cx="17" cy="6" r="2.2"/></svg></button>
 <div id="monde"></div>
-<div id="selecteur"><h2>SELECT A WORLD</h2><div class="grille"></div><p></p></div>
+<div id="selecteur"><h2>SELECT A BANGLADESH REGION · অঞ্চল বেছে নিন</h2><div class="grille"></div><p></p></div>
 <!-- <<< MONDES -->
 <script type="module">
 const showTitle = document.documentElement.classList.contains('cover');
@@ -256,7 +256,7 @@ if (!showTitle && !film && !query.has('cap') && query.get('hud') !== '0') {
   waiting.id = 'grid-start';
   waiting.className = 'sunrise';
   waiting.setAttribute('role', 'status');
-  waiting.innerHTML = '<div class="backdrop"></div><img alt="Low Sun" src="ui/game_logo.webp"><div class="progress">Loading<i></i></div>';
+  waiting.innerHTML = '<div class="backdrop"></div><div class="bd-brand"><span>LOW SUN</span><strong>BANGLADESH</strong><small>বাংলাদেশের রাস্তায় আপনার যাত্রা</small></div><div class="progress">Loading · লোড হচ্ছে<i></i></div>';
   document.body.append(waiting);
 }
 const box = document.getElementById('err');
@@ -289,7 +289,7 @@ window.driveBoot.then(() => waiting?.remove(), error => {
   const stage = box.dataset.stage || 'Loading';
   const message = box.textContent || String(error?.message || error);
   const heading = document.createElement('h2');
-  heading.textContent = 'Low Sun · ' + stage;
+  heading.textContent = 'LOW SUN BANGLADESH · ' + stage;
   const detail = document.createElement('p');
   detail.textContent = message;
   const retry = document.createElement('button');
