@@ -515,10 +515,10 @@ export class Pietons3d {
     const a = this._a || (this._a = {}), ox = world.origin.x, oz = world.origin.z;
     const pose = (perso, s, d, y, th, h, phase, rot, axe) => {
       const t = this.types[((perso % NOMS.length) + NOMS.length) % NOMS.length];
-      if (t.n >= MAXI) return;
+      if (t.n >= (this.compact ? 28 : MAXI)) return;
       world.road.at(s, a);
       const x = a.x + Math.cos(a.th) * d - ox, z = a.z - Math.sin(a.th) * d - oz;
-      if (Math.hypot(x - cam[0], z - cam[2]) > PORTEE) return;
+      if (Math.hypot(x - cam[0], z - cam[2]) > (this.compact ? 38 : PORTEE)) return;
       // Les pantins gardent toujours leur mise à jour des os et leur ombre.
       if (phase !== -2 && !visible(view, x, y + h * 0.5, z, 2 * h)) return;
       const i = t.n++ * 8, I = t.inst;
