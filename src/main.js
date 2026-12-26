@@ -1646,7 +1646,7 @@ var selecteur;
       const c = document.createElement('div');
       c.className = 'carte' + (k === ici ? ' ici' : '');
       c.innerHTML = '<img alt=""><div><b></b><span></span></div>';
-      c.querySelector('img').src = 'captures-mondes/vignettes/' + m.id + '.jpg';
+      c.querySelector('img').src = 'captures-mondes/vignettes/' + (m.id === 'year2040' ? 'neon' : m.id) + '.jpg';
       c.querySelector('b').textContent = m.nom; c.querySelector('span').textContent = m.sous;
       c.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); S.i = k; S.choisir(); });
       c.addEventListener('pointerenter', () => { S.i = k; S.maj(); });
